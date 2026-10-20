@@ -1,15 +1,16 @@
-Knotra Desktop: workflow authoring, execution inspection and human review.
+# Knotra Desktop
 
-## Guides
+Edit workflows, run them on a Knotra engine, and inspect the results. You can edit drafts and try the guided demo without an engine.
 
-| Task | Page |
+| What do you need? | Page |
 | --- | --- |
-| Run locally | [Development](Development) |
-| Test and build | [Checks and build](Checks-and-build) |
-| Connect a runtime | [Engine connection](Engine-connection) |
-| Update API assets | [Engine contract](Engine-contract) |
+| Run the app locally | [Development](Development) |
+| Edit, run, and review a workflow | [Using the app](Using-the-app) |
+| Connect an engine | [Engine connection](Engine-connection) |
+| Find the code and understand storage | [App structure](Frontend-structure) |
+| Run tests or build the app | [Checks and build](Checks-and-build) |
+| Update shared API files | [Engine contract](Engine-contract) |
 | Translate the interface | [Interface translations](Interface-translations) |
-| Find frontend code | [Frontend structure](Frontend-structure) |
-| Submit changes | [Contributing](Contributing) |
+| Submit a change | [Contributing](Contributing) |
 
-[User guide](https://knotra-dev.github.io/docs/) · [Source](https://github.com/knotra-dev/desktop) · [Engine](https://github.com/knotra-dev/engine) · [Development workspace](https://github.com/knotra-dev/dev)
+[Source](https://github.com/knotra-dev/desktop) · [Engine Wiki](https://github.com/knotra-dev/engine/wiki) · [Development workspace](https://github.com/knotra-dev/dev)

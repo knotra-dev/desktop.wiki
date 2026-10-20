@@ -1,19 +1,32 @@
+# How the app works
+
 ```mermaid
 flowchart TD
-  src["src/"] --> app["app/: startup, navigation, dialogs, persistence"]
-  src --> features["features/: pipelines, engine, demo, resources"]
-  src --> components["components/: shared graph and editor"]
-  src --> lib["lib/: client, validation, storage"]
+    UI["React UI"] --> Native["Desktop: Rust client"]
+    UI --> Browser["Browser: fetch"]
+    Native --> Engine["Knotra Engine"]
+    Browser --> Engine
 ```
 
-Source: [app](https://github.com/knotra-dev/desktop/tree/main/src/app) · [features](https://github.com/knotra-dev/desktop/tree/main/src/features) · [components](https://github.com/knotra-dev/desktop/tree/main/src/components) · [lib](https://github.com/knotra-dev/desktop/tree/main/src/lib)
+The app edits and displays workflows. The engine runs them and stores their execution history and output files.
 
-| Styling | Rule |
+| Local data | Where it lives |
 | --- | --- |
-| Layout/presentation | Use Tailwind utilities. |
-| Entry point | Import styles through [src/styles/index.css](https://github.com/knotra-dev/desktop/blob/main/src/styles/index.css). |
-| Palette | Reuse the dark/light named Tailwind colors in [theme.css](https://github.com/knotra-dev/desktop/blob/main/src/styles/theme.css). |
-| Shared controls | Reuse `button`, `icon-button`, `text-button`, `status` and `node-icon` in [primitives.css](https://github.com/knotra-dev/desktop/blob/main/src/styles/primitives.css). |
-| Custom CSS | Keep state/descendant selectors and graph/editor integration beside the feature. Preserve form/editor defaults in the base layer and the separate vendor cascade layer. |
+| Native drafts, cache, and events | `workspace.sqlite` in the app's data directory |
+| Browser drafts and settings | localStorage |
+| Browser event history | IndexedDB |
 
-[Development](Development) · [Contributing](Contributing)
+## Find the code
+
+| Path | Change it for… |
+| --- | --- |
+| `src/features/pipelines` | Canvas, YAML editor, package files |
+| `src/features/engine` | Runs, Inbox, artifacts, execution views |
+| `src/components` | Shared controls, graph, and code editor |
+| `src/lib/engine` | Browser client and API validation |
+| `src-tauri/src/backend` | Native networking and SQLite storage |
+| `src/locales` | English and Russian interface text |
+
+Reuse existing controls and Tailwind theme colors. Styles enter through `src/styles/index.css`; graph/editor integration styles stay beside their feature.
+
+[Source](https://github.com/knotra-dev/desktop/tree/main/src) · [Native backend](https://github.com/knotra-dev/desktop/tree/main/src-tauri/src/backend)

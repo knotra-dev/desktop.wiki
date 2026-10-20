@@ -1,18 +1,27 @@
-Start the engine using its [deployment guide](https://github.com/knotra-dev/engine/wiki/Deployment), then save its address in **Settings**.
+# Connect an engine
 
-```mermaid
-flowchart LR
-    desktop["Desktop / browser"] -->|HTTP / SSE| engine["Engine API"]
-    engine --> profiles["Model profiles and credentials"]
-    engine --> execution["Execution and artifacts"]
-```
+Start an engine using its [getting started guide](https://github.com/knotra-dev/engine/wiki/Getting-started).
+
+1. Open **Settings** in Desktop.
+2. Enter **Engine base URL** — usually `http://127.0.0.1:8787`.
+3. Click **Save address**. Enter an access token if the engine requires one.
+4. Click **Connect engine**.
+
+The engine supplies model profiles, tools, and execution. Configure provider keys on the engine, not in Desktop.
 
 | Connection | Requirement |
 | --- | --- |
-| Local engine | Default: `http://127.0.0.1:8787` |
-| Browser preview | Engine flag: `--cors-origin http://127.0.0.1:1420` |
-| Remote engine | HTTPS and a token |
+| Local native app | Engine running at the saved address |
+| Browser preview | Engine started with `--cors-origin http://127.0.0.1:1420` |
+| Remote engine | HTTPS and a bearer token |
 
-Desktop connects to the engine; it does not launch it. Model credentials stay in engine profiles, separate from exported drafts.
+Tokens last only for the session. Disconnecting clears them.
 
-[Engine CLI](https://github.com/knotra-dev/engine/wiki/CLI) · [Desktop API](https://github.com/knotra-dev/engine/blob/main/docs/api/desktop-v1.md) · [Offline demo and app workflows](https://knotra-dev.github.io/docs/)
+## If it won't connect
+
+- **Connection refused:** check the engine is running and the address is correct.
+- **Browser blocks the request:** make the engine's CORS origin match the preview URL exactly.
+- **Remote HTTP rejected:** use HTTPS.
+- **Command result uncertain:** use **Reconcile** on the original engine before submitting it again.
+
+[Engine setup](https://github.com/knotra-dev/engine/wiki/Deployment) · [HTTP API](https://github.com/knotra-dev/engine/wiki/HTTP-API)

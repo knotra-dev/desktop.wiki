@@ -1,37 +1,35 @@
-## Commands
+# Test and build
 
-| Command | Checks or output |
+Run from the desktop checkout after `make install`:
+
+| Command | Result |
 | --- | --- |
-| `make check` | Biome formatting/imports/React lint, contract snapshot tests, frontend tests and build |
-| `make native-check` | Rust formatting and tests; requires [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) |
-| `make e2e-install` | Download Chromium explicitly; checks never install browsers |
-| `make e2e` | Browser tests against a contract fixture; starts the preview server |
-| `make desktop-build` | Native app and platform bundles; includes frontend build |
-| `make format` | Format frontend code and Rust |
+| `make check` | Formatting/lint, engine snapshot tests, frontend tests, TypeScript and Vite build |
+| `make native-check` | Rust formatting and tests; needs Tauri system dependencies |
+| `make e2e` | Browser tests; starts the preview server automatically |
+| `make desktop-build` | Native app and platform bundles |
 
-Run `make check` before submitting changes. `make help` lists individual lint/test/build targets; package scripts remain available for Tauri and Playwright.
+Before your first browser test, install Chromium with `make e2e-install`.
 
-## macOS app only
+## Use a real engine
+
+Default browser tests use fixtures. Live-engine tests need a development engine and [browser CORS](Engine-connection):
+
+```sh
+KNOTRA_E2E_ENDPOINT=http://127.0.0.1:8787 make e2e
+KNOTRA_E2E_ENDPOINT=http://127.0.0.1:8787 \
+  cargo test --locked --manifest-path src-tauri/Cargo.toml \
+  real_engine_commands_events_and_artifacts -- --ignored
+```
+
+These tests create runs and artifacts. Use [the development workspace](https://github.com/knotra-dev/dev) for paired engine/Desktop acceptance.
+
+## Build just the macOS app
 
 ```sh
 bun run desktop:build -- --bundles app
 ```
 
-Output: `src-tauri/target/release/bundle/macos/Knotra.app`. Signing/notarization are not configured.
+Output: `src-tauri/target/release/bundle/macos/Knotra.app`. Signing and notarization are not configured.
 
-## Real-engine acceptance
-
-Use a development engine with the bundled `local` profile and [preview CORS](Engine-connection). These tests create definitions, runs and artifacts.
-
-```sh
-KNOTRA_E2E_ENDPOINT=http://127.0.0.1:8787 make e2e
-KNOTRA_E2E_ENDPOINT=http://127.0.0.1:8787 \
-  cargo test --locked --manifest-path src-tauri/Cargo.toml real_engine -- --ignored
-```
-
-| Scope | Where |
-| --- | --- |
-| Desktop CI | `make check`, `make e2e`, `make native-check` |
-| River/PostgreSQL + isolated Docker tools + browser/native clients | `make integration` in [knotra-dev/dev](https://github.com/knotra-dev/dev) |
-
-Workspace CI checks a pinned engine/desktop pair. Integration uses a fixed HTTP inference provider; live-model acceptance is separate.
+[CI workflow](https://github.com/knotra-dev/desktop/blob/main/.github/workflows/check.yml) · All commands: `make help`.

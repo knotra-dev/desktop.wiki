@@ -1,15 +1,14 @@
-Run [checks](Checks-and-build) before submitting a pull request. Explain the behavior changed and the checks performed.
+# Submit a change
 
-| Owner | Responsibility |
+Run [the relevant checks](Checks-and-build). In the PR, explain what changed and which checks you ran.
+
+| Change | Remember |
 | --- | --- |
-| [Engine](https://github.com/knotra-dev/engine) | Execution and model credentials |
-| Desktop | Authoring and observation |
-| [Development workspace](https://github.com/knotra-dev/dev) | Paired changes and real client acceptance |
+| UI | Reuse existing controls, preserve keyboard access, update both languages |
+| HTTP or events | Update native and browser clients and their tests |
+| Engine schemas or examples | [Sync the engine snapshot](Engine-contract) |
+| Engine and Desktop together | Use [the development workspace](https://github.com/knotra-dev/dev) |
 
-Preserve protocol values, errors, validation, credential handling and accessibility. HTTP/SSE changes must update both native and browser clients and their tests. Keep lint suppressions narrow and explain them.
+Execution and provider credentials belong to the engine. Keep validation, errors, and credential handling intact.
 
-- [Update the engine contract](Engine-contract)
-- [Translate the interface](Interface-translations)
-- [Frontend structure and styling](Frontend-structure)
-
-Keep detailed desktop guides in this Wiki. Preserve attribution and the [MIT license](https://github.com/knotra-dev/desktop/blob/main/LICENSE); follow the [code of conduct](https://github.com/knotra-dev/desktop/blob/main/CODE_OF_CONDUCT.md).
+Keep guides in this Wiki. Preserve existing attribution, the [MIT license](https://github.com/knotra-dev/desktop/blob/main/LICENSE), and the [code of conduct](https://github.com/knotra-dev/desktop/blob/main/CODE_OF_CONDUCT.md).
