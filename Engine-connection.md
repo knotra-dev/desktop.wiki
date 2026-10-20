@@ -1,4 +1,4 @@
-Start the engine using its [running guide](https://github.com/knotra-dev/engine/blob/main/docs/running.md), then save its address in **Settings**.
+Start the engine using its [deployment guide](https://github.com/knotra-dev/engine/wiki/Deployment), then save its address in **Settings**.
 
 ```mermaid
 flowchart LR
@@ -15,4 +15,4 @@ flowchart LR
 
 Desktop connects to the engine; it does not launch it. Model credentials stay in engine profiles, separate from exported drafts.
 
-[Desktop API](https://github.com/knotra-dev/engine/blob/main/docs/api/desktop-v1.md) · [Offline demo and app workflows](https://knotra-dev.github.io/docs/)
+[Engine CLI](https://github.com/knotra-dev/engine/wiki/CLI) · [Desktop API](https://github.com/knotra-dev/engine/blob/main/docs/api/desktop-v1.md) · [Offline demo and app workflows](https://knotra-dev.github.io/docs/)
