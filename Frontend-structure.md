@@ -16,7 +16,11 @@ The app edits and displays workflows. The engine runs them and stores their exec
 | Browser drafts and settings | localStorage |
 | Browser event history | IndexedDB |
 
+To save a portable copy, open **Settings → Workspace → Export backup**. This produces a JSON file of drafts, package files, settings, and demo history. **Choose backup** previews that file before replacing local drafts. Engine runs and their output files need a separate [engine backup](https://github.com/knotra-dev/engine/wiki/Deployment#backups).
+
 ## Find the code
+
+These paths are relative to the `desktop/` checkout created in [Development](Development).
 
 | Path | Change it for… |
 | --- | --- |

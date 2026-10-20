@@ -1,19 +1,19 @@
 # Test and build
 
-Run from the desktop checkout after `make install`:
+Complete [development setup](Development), then run these in a terminal inside `desktop`:
 
 | Command | Result |
 | --- | --- |
-| `make check` | Formatting/lint, engine snapshot tests, frontend tests, TypeScript and Vite build |
-| `make native-check` | Rust formatting and tests; needs Tauri system dependencies |
-| `make e2e` | Browser tests; starts the preview server automatically |
-| `make desktop-build` | Native app and platform bundles |
+| `make check` | Style checks and tests pass; TypeScript/Vite creates `dist/` |
+| `make native-check` | Rust formatting passes and tests report `ok`; the live-engine test is ignored |
+| `make e2e` | Playwright starts the preview and reports passed tests; live-engine tests are skipped by default |
+| `make desktop-build` | App and platform installers appear under `src-tauri/target/release/bundle/` |
 
-Before your first browser test, install Chromium with `make e2e-install`.
+Before the first `make e2e`, run `make e2e-install` in the same folder to download Chromium. Keep port `1420` free; stop a running native dev app first. A successful command ends without errors and returns to the shell prompt.
 
 ## Use a real engine
 
-Default browser tests use fixtures. Live-engine tests need a development engine and [browser CORS](Engine-connection):
+For live tests, [start a local development engine](Engine-connection) without a token and enable browser CORS. It needs the `local` profile, Docker, and the profile's model (default: Ollama `qwen3.5:9b`). Keep it running; use a second terminal in `desktop`:
 
 ```sh
 KNOTRA_E2E_ENDPOINT=http://127.0.0.1:8787 make e2e
@@ -22,7 +22,7 @@ KNOTRA_E2E_ENDPOINT=http://127.0.0.1:8787 \
   real_engine_commands_events_and_artifacts -- --ignored
 ```
 
-These tests create runs and artifacts. Use [the development workspace](https://github.com/knotra-dev/dev) for paired engine/Desktop acceptance.
+Replace the endpoint if your engine uses another address. Expect the browser live tests to run instead of skip, and the Rust command to report `real_engine_commands_events_and_artifacts ... ok`. These tests create runs and artifacts; use a development engine. The Rust command also needs the native dependencies from [development setup](Development).
 
 ## Build just the macOS app
 

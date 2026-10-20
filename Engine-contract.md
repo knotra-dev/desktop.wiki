@@ -9,15 +9,20 @@ flowchart TD
     Check --> Desktop["Commit Desktop with its snapshot"]
 ```
 
-Run from the desktop checkout. Replace `ENGINE_COMMIT` with the engine commit SHA:
+For contributors changing the engine contract: first commit the engine change. This example assumes `desktop` and `engine` are sibling clones (as in the dev workspace). Open a terminal in `desktop`:
 
 ```sh
-python3 scripts/sync-engine.py ../engine ENGINE_COMMIT
-python3 scripts/sync-engine.py ../engine ENGINE_COMMIT --check
+ENGINE_COMMIT=$(git -C ../engine rev-parse HEAD)
+python3 scripts/sync-engine.py ../engine "$ENGINE_COMMIT"
+python3 scripts/sync-engine.py ../engine "$ENGINE_COMMIT" --check
 make check
 ```
 
-Don't edit `vendor/engine` by hand: sync replaces it. Commit its manifest too; it records the source revision and file hashes.
+`ENGINE_COMMIT` is the full SHA of your last engine commit. To sync another published commit, fetch it in the engine clone and use its SHA from GitHub instead. If your clones are elsewhere, replace every `../engine` with that engine folder's path.
+
+Both sync commands should print `engine snapshot matches` followed by that SHA. `--check` only compares files and fails if they differ. Uncommitted engine edits are never copied.
+
+Review `git diff -- vendor/engine`, then commit that directory with the Desktop changes, including `manifest.json` (source SHA and hashes). Don't edit it by hand: the next sync replaces it.
 
 For HTTP/SSE changes, update native and browser clients and their tests. Push both repositories, then pin their revisions in [dev/repos.lock.json](https://github.com/knotra-dev/dev/blob/main/repos.lock.json).
 

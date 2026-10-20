@@ -1,6 +1,6 @@
 # Submit a change
 
-Run [the relevant checks](Checks-and-build). In the PR, explain what changed and which checks you ran.
+Make changes in your local `desktop/` checkout ([setup](Development)), then run [the relevant checks](Checks-and-build) there. Fix any reported failures before opening a pull request on GitHub. In the PR, explain what changed and which checks you ran.
 
 | Change | Remember |
 | --- | --- |

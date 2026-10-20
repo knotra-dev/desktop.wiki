@@ -2,6 +2,8 @@
 
 Edit workflows, run them on a Knotra engine, and inspect the results. You can edit drafts and try the guided demo without an engine.
 
+First time? [Open the app](Development), [connect the local engine](Engine-connection), then follow [your first run](Using-the-app). Each is a separate step; opening Desktop does not start the engine.
+
 | What do you need? | Page |
 | --- | --- |
 | Run the app locally | [Development](Development) |

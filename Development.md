@@ -1,24 +1,38 @@
 # Run locally
 
-Install Make, **Bun 1.3.10**, and Python 3. The native app also needs Rust from [rust-toolchain.toml](https://github.com/knotra-dev/desktop/blob/main/rust-toolchain.toml) and the [Tauri system dependencies](https://v2.tauri.app/start/prerequisites/).
+Install [Git](https://git-scm.com/downloads/), [Bun **1.3.10**](https://bun.sh/docs/installation#installing-older-versions), and [Python 3](https://www.python.org/downloads/). Check Bun with `bun --version`.
+
+For Make, macOS users run `xcode-select --install` in Terminal; Linux users install `make` through their package manager. On Windows, use the Bun equivalents below. The native app also needs [Tauri's prerequisites for your OS](https://v2.tauri.app/start/prerequisites/), including Rust; the repository selects its Rust version automatically.
+
+## Open a browser preview
+
+In Terminal (macOS/Linux) or PowerShell (Windows), choose the folder where you keep projects and run:
 
 ```sh
 git clone https://github.com/knotra-dev/desktop.git
 cd desktop
 make install
-make desktop
-```
-
-For a browser preview instead:
-
-```sh
 make dev
 ```
 
-Open `http://127.0.0.1:1420`. Native development and browser preview share port `1420`; run one at a time.
+On Windows, replace `make install` with `bun install --frozen-lockfile`, and `make dev` with `bun run dev`.
+
+Wait for Vite to print its local URL, then open **http://127.0.0.1:1420**. Keep this terminal open. Edits under `src/` appear in the browser; **Ctrl+C** stops the preview.
+
+## Open the native app
+
+Stop the browser preview first. From the same `desktop` folder:
+
+```sh
+make desktop
+```
+
+On Windows, use `bun run desktop:dev`.
+
+A **Knotra** window opens after Rust finishes compiling; the first build can take a while. Native development and browser preview share port `1420`.
 
 You can edit drafts and try the guided demo offline. For real runs, [start and connect an engine](Engine-connection); Desktop does not start one.
 
 Use [knotra-dev/dev](https://github.com/knotra-dev/dev) when changing the engine and Desktop together.
 
-Next: [Using the app](Using-the-app) · [Checks and build](Checks-and-build). All commands: `make help`.
+Next: [Using the app](Using-the-app) · [Checks and build](Checks-and-build). Run `make help` from `desktop` to list project commands.
