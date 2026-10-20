@@ -1,6 +1,6 @@
 # Run locally
 
-Install [Git](https://git-scm.com/downloads/), [Bun **1.3.10**](https://bun.sh/docs/installation#installing-older-versions), and [Python 3](https://www.python.org/downloads/). Check Bun with `bun --version`.
+Install [Git](https://git-scm.com/downloads/), [Node.js **22.12+**](https://nodejs.org/en/download), [Bun **1.3.10**](https://bun.sh/docs/installation#installing-older-versions), and [Python 3](https://www.python.org/downloads/). Check versions with `node --version` and `bun --version`.
 
 For Make, macOS users run `xcode-select --install` in Terminal; Linux users install `make` through their package manager. On Windows, use the Bun equivalents below. The native app also needs [Tauri's prerequisites for your OS](https://v2.tauri.app/start/prerequisites/), including Rust; the repository selects its Rust version automatically.
 
@@ -30,6 +30,8 @@ make desktop
 On Windows, use `bun run desktop:dev`.
 
 A **Knotra** window opens after Rust finishes compiling; the first build can take a while. Native development and browser preview share port `1420`.
+
+If memory runs short during the first build, run `ollama stop qwen3.5:9b` in another terminal. This frees model memory without deleting it; the next workflow loads it again. Finish the build before running a workflow.
 
 You can edit drafts and try the guided demo offline. For real runs, [start and connect an engine](Engine-connection); Desktop does not start one.
 

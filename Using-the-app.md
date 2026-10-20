@@ -4,12 +4,14 @@
 
 1. [Set up and connect an engine](Engine-connection). With the default local setup, Docker and Ollama with `qwen3.5:9b` must be running; **Ready to run** templates still need these resources.
 2. Open **Pipelines → New pipeline → Ready to run → Hello, model**.
-3. Click **Run**. In **Engine profile**, choose the local profile (`local`; the source setup labels it **Local Ollama and Docker**).
+3. Click **Run**. In **Engine profile**, choose **Local Ollama and Docker** (`local`).
 4. Leave **Workflow values (JSON)** as `{"name":"Knotra"}`, or replace `Knotra` with your name. This template needs no uploaded files.
 5. Click **Check with engine**. Expect **Engine admission checks passed**, then click **Start run**.
-6. Wait for **Completed**. Open **Outputs** to see the greeting. In **Artifacts**, select `greeting.txt`, then **Export** to save it to your computer.
+6. Wait for **Completed**. Open **Outputs** to see the greeting; copy the run ID below the title.
+7. Open **Artifacts**, paste that ID into **Search files**, and select `greeting.txt`. Its preview should say `Hello, Knotra!` (the wording may vary).
+8. Click **Export**. In native Desktop, choose a folder in the save dialog and click **Save**. Open the saved `greeting.txt` to read it.
 
-Profiles come from the engine, not Desktop. Quickstart creates `local` in its printed data folder; source development loads `engine/examples/local/profile.yaml`. If the profile list is empty, fix engine setup before continuing.
+Profiles come from the engine, not Desktop. The standard engine image includes `local`; source development loads `engine/examples/local/profile.yaml`. If the profile list is empty, fix engine setup before continuing.
 
 ## Edit your draft
 
@@ -25,7 +27,7 @@ Use **Workflow** for pipeline settings. Draft edits stay on this computer; **Exp
 
 - **Values:** enter a JSON object using the input names shown below the box. Defaults are already filled in.
 - **One input file:** open **Artifacts → Upload input file**, choose a file from your computer, then reopen **Run** and select that filename in the artifact dropdown.
-- **A collection of files:** upload them first. In a second terminal inside your `engine` checkout, run `bin/knotra artifacts list --endpoint http://127.0.0.1:8787`. It prints filenames and IDs; copy the matching **ID** values into the collection box as `["first-id","second-id"]`. Use the same engine address and [token](Engine-connection#where-do-i-get-a-token), if required. IDs are registered by that engine; filenames are not IDs.
+- **A collection of files:** upload them first. In the terminal where you defined `knotra` during [engine setup](https://github.com/knotra-dev/engine/wiki/Getting-started#2-run-a-workflow), run `knotra artifacts list`. It prints filenames and IDs; copy the matching **ID** values into the collection box as `["first-id","second-id"]`. Use the same engine address and [token](Engine-connection#where-do-i-get-a-token), if required. IDs are registered by that engine; filenames are not IDs.
 
 ```mermaid
 flowchart TD
