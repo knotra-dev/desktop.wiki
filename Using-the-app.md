@@ -1,52 +1,58 @@
-# Edit, run, and review
+# Build, run, and review
 
-## First real run
+A new workspace starts empty. **New pipeline** offers templates that create independent drafts; nothing runs until you start a run.
 
-1. [Set up and connect an engine](Engine-connection). With the default local setup, Docker and Ollama with `qwen3.5:9b` must be running; **Ready to run** templates still need these resources.
-2. Open **Pipelines → New pipeline → Ready to run → Hello, model**.
-3. Click **Run**. In **Engine profile**, choose **Local Ollama and Docker** (`local`).
-4. Leave **Workflow values (JSON)** as `{"name":"Knotra"}`, or replace `Knotra` with your name. This template needs no uploaded files.
-5. Click **Check with engine**. Expect **Engine admission checks passed**, then click **Start run**.
-6. Wait for **Completed**. Open **Outputs** to see the greeting; copy the run ID below the title.
-7. Open **Artifacts**, paste that ID into **Search files**, and select `greeting.txt`. Its preview should say `Hello, Knotra!` (the wording may vary).
-8. Click **Export**. In native Desktop, choose a folder in the save dialog and click **Save**. Open the saved `greeting.txt` to read it.
+## Follow the first-launch tour
 
-Profiles come from the engine, not Desktop. The standard engine image includes `local`; source development loads `engine/examples/local/profile.yaml`. If the profile list is empty, fix engine setup before continuing.
+1. Choose **Create learning pipeline** to create **My first pipeline** with one model block.
+2. Edit the answer block's **Instructions**, then click outside the field to apply the edit.
+3. Choose **Add node → Human review**. Connect the answer block's `text` output to the human block's `draft` input by clicking the two ports or dragging between them.
+4. At the optional model step, save a named source in **Settings → Model providers**, or choose **Skip model setup** to continue offline.
+5. Select the answer block, choose its **Source**, and pick a **Model** from the source's catalog. Every Model and AI agent block has its own selection.
+6. When ready, open **Settings → Local engine → Start local engine**. Return to the pipeline, choose **Run**, check the input question and engine profile, then choose **Start run**.
+7. Answer the review in **Inbox**, then inspect the result in **Runs**.
 
-## Edit your draft
+Use **Settings → Learn to use Knotra → Restart tour** to return to the lesson. It preserves an existing learning pipeline and its edits; if its starting structure has changed too much, the tour offers a fresh lesson. The tour does not run a model on its own.
+
+## Edit a draft
 
 | View | What to do |
 | --- | --- |
-| **Canvas** | Add nodes, connect an output to an input, select a node to edit it |
-| **Code** | Edit the YAML directly |
-| **Files** | Add the scripts, prompts, and other files the pipeline needs |
+| **Canvas** | Add blocks, connect outputs to inputs, and select a block to set its task and connections |
+| **Code** | Edit the same pipeline as YAML |
+| **Files** | Add scripts, prompts, and other package files |
+| **Workflow** | Edit pipeline inputs, exported outputs, and general settings |
+| **Resources** | See each block's model, tool, and code environment; use its setup action to open the relevant controls |
 
-Use **Workflow** for pipeline settings. Draft edits stay on this computer; **Export** makes a portable copy.
+Choose connections inside blocks. Names such as `writer` are internal links in the pipeline file; you do not need to declare them for normal setup. **Advanced resource bindings** exposes those links when editing a shared binding intentionally. See [Models and environments](Models-and-environments) and [MCP tools](MCP-tools).
 
-## Inputs for other workflows
+Draft edits stay on this computer. **Export** makes a portable pipeline package. Editing a draft does not alter an already admitted run.
 
-- **Values:** enter a JSON object using the input names shown below the box. Defaults are already filled in.
-- **One input file:** open **Artifacts → Upload input file**, choose a file from your computer, then reopen **Run** and select that filename in the artifact dropdown.
-- **A collection of files:** upload them first. In the terminal where you defined `knotra` during [engine setup](https://github.com/knotra-dev/engine/wiki/Getting-started#2-run-a-workflow), run `knotra artifacts list`. It prints filenames and IDs; copy the matching **ID** values into the collection box as `["first-id","second-id"]`. Use the same engine address and [token](Engine-connection#where-do-i-get-a-token), if required. IDs are registered by that engine; filenames are not IDs.
+## Start a run
 
-```mermaid
-flowchart TD
-    Draft["Edit draft"] --> Run["Start run"]
-    Run --> Results["Inspect results"]
-    Run --> Request["Human request"]
-    Request -->|"Submit response"| Run
-```
+1. [Start or connect an engine](Engine-connection). Select the block connections your pipeline needs.
+2. Choose **Run** and an **Engine profile** supplied by that engine.
+3. Review **Workflow values (JSON)**. Use the displayed input names and types; defaults are filled in.
+4. Choose **Check with engine**, resolve any admission errors, and choose **Start run**.
+5. Open **Runs** to inspect the result and **Outputs** for exported values.
 
-Editing the draft afterward does not change a run already started. Closing Desktop leaves the engine running.
+For file inputs, open **Artifacts → Upload input file**, choose a file, then return to **Run** and select it in the artifact dropdown. File collections require artifact IDs registered on the same engine. Its CLI `knotra artifacts list` prints those IDs; enter the matching IDs as a JSON array. See the [engine CLI](https://github.com/knotra-dev/engine/wiki/CLI).
 
-## Inspect and respond
+## Answer a human request
 
-| Section | What to do |
-| --- | --- |
-| **Runs** | Open a run, select graph nodes, read the Timeline or executed Snapshot |
-| **Inbox** | Open a request, expand **Inputs** and **Response schema**, and enter JSON in **Response output ports** |
-| **Artifacts** | Preview or export output files; upload a file to use as an input |
+1. Open the request in **Inbox**.
+2. Read **What to do** and the materials under **From previous steps**.
+3. Complete the response fields. Ordinary text, number, yes/no, and choice outputs appear as a form. Required fields and schema errors are shown before submission.
+4. Choose **Submit response**. The response belongs to that specific saved request, and the pipeline continues with it.
 
-Use the output names and types from that request. For **Ready to run → From brief to reviewed publication**, after reading and approving the draft, a response is `{"approved":true,"feedback":"Keep it concise."}`. Other workflows have different fields. Click **Submit response**: the request leaves the open list and the run continues under **Runs**.
+For example, a review can ask for an approval checkbox and feedback text. You fill in those fields directly. **Advanced JSON** is available for complex schemas or an existing response that cannot be represented by the simple form. **Response schema** explains the required output names and types; use that request's schema rather than copying another pipeline's response.
 
-A workspace backup contains drafts, supporting files, settings, and demo history. Engine runs and their output files stay on the engine.
+## Inspect activity and files
+
+**Pipeline activity** describes events using step names, status, and retry attempts. Open an entry's **Technical details** for IDs and raw details. The executed snapshot and **Replay** help inspect the saved execution history.
+
+**Artifacts** previews and exports output files. Search using the run ID when narrowing files to a run. In native Desktop, choose **Export**, select a destination in the save dialog, and save the file.
+
+Closing Desktop stops its app-owned local engine; saved runs remain for its next start. An independently hosted engine continues running when Desktop closes. If a command result is uncertain, use **Reconcile** on the original engine before submitting it again.
+
+A workspace backup contains drafts, supporting files, settings, and archived local history. Engine runs and output files need a separate engine backup. Saved source credentials are not included in workspace exports.

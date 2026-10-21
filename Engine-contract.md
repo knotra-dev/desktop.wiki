@@ -1,6 +1,6 @@
 # Update the engine snapshot
 
-Desktop keeps a copy of engine schemas, OpenAPI, fixtures, and starter examples in `vendor/engine`. A normal desktop build does not need an engine checkout.
+Desktop keeps a copy of engine schemas, OpenAPI, fixtures, and starter examples in `vendor/engine`. Frontend checks use that snapshot without an engine checkout. Native development and packaging also build a bundled runtime from a matching engine checkout; see [Development](Development). The contract snapshot and bundled binaries serve separate purposes.
 
 ```mermaid
 flowchart TD

@@ -1,8 +1,11 @@
 [Home](Home)
 
-- [Run locally](Development)
 - [Using the app](Using-the-app)
+- [Models and environments](Models-and-environments)
+- [MCP tools](MCP-tools)
+- [Control Knotra with MCP](Control-Knotra-with-MCP)
 - [Connect an engine](Engine-connection)
+- [Run locally](Development)
 - [App structure](Frontend-structure)
 - [Test and build](Checks-and-build)
 - [Update engine snapshot](Engine-contract)

@@ -1,6 +1,6 @@
 # Translate the interface
 
-The app supports English and Russian. Complete [development setup](Development); paths below are relative to your `desktop` folder.
+The app supports English and Russian. The initial choice follows the browser/webview language; Settings and workspace backups retain the saved preference. Complete [development setup](Development); paths below are relative to your `desktop` folder.
 
 1. Add the same key to [en.json](https://github.com/knotra-dev/desktop/blob/main/src/locales/en.json) and [ru.json](https://github.com/knotra-dev/desktop/blob/main/src/locales/ru.json).
 2. In the React component, import `useI18n` from `src/lib/i18n.tsx` using the relative path from that component, then call `t` with the key.
@@ -29,6 +29,6 @@ make e2e-install
 make e2e
 ```
 
-Tests should pass, including matching catalog keys and `{parameter}` names. Run `make dev`, open its URL, then change **Settings → Language** between English and Russian: the changed label should switch immediately while user content stays unchanged.
+Tests cover matching catalog keys and `{parameter}` names, legacy workspace compatibility, persistence, accessibility, editor search, and preservation of authoring data, legacy backups, and engine cache during language switching. Run `make dev`, open its URL, then change **Settings → Language** between English and Russian: the changed label should switch immediately while user content stays unchanged.
 
 [Translation helper](https://github.com/knotra-dev/desktop/blob/main/src/lib/i18n.tsx) · [Checks and build](Checks-and-build)
